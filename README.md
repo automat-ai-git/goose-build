@@ -41,7 +41,9 @@ nano .env
 docker compose -f docker-compose.goose.yml up --build -d
 ```
 
-Открыть в браузере: `http://сервер:7681`
+Для доступа из браузера направьте Caddy на `goose:7681` в сети `localai_default`.
+Порт 7681 на хосте не публикуется. Из терминала сервера можно запустить
+`docker exec -it goose goose session`.
 
 ## Структура файлов
 

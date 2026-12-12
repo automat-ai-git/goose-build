@@ -17,8 +17,6 @@ services:
       - "2000"
     networks:
       - localai_default
-    ports:
-      - "7681:7681"
     volumes:
       - ${HOST_HOME}/workspace:/workspace
       - ${HOST_HOME}/goose/sessions:/home/goose/.local/share/goose
@@ -38,8 +36,10 @@ services:
       - OPENAI_BASE_URL=${LMSTUDIO_BASE_URL:-}
       - OLLAMA_HOST=http://ollama:11434
 
-      - GOOSE_INPUT_LIMIT=131072
-      - GOOSE_TEMPERATURE=0.1
+      - GOOSE_CONTEXT_LIMIT
+      - GOOSE_TEMPERATURE
+      - GOOSE_THINKING_EFFORT
+      - GOOSE_MAX_TOKENS
       - GOOSE_CONTEXT_STRATEGY=summarize
       - GOOSE_MAX_TURNS=100
       - GOOSE_DISABLE_KEYRING=1
